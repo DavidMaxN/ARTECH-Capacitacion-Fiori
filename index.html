@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mis tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Mis tareas</h1>
+      <form id="todo-form" autocomplete="off">
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="Escribe una tarea y presiona Enter…"
+          aria-label="Nueva tarea"
+        />
+        <button type="submit" class="btn primary">Agregar</button>
+      </form>
+    </header>
+
+    <section class="controls">
+      <div class="filters" role="tablist" aria-label="Filtros de tareas">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Activas</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completadas</button>
+      </div>
+      <div class="bulk-actions">
+        <button id="clear-completed" class="btn ghost">Borrar completadas</button>
+        <button id="toggle-all" class="btn ghost">Alternar todo</button>
+      </div>
+    </section>
+
+    <section>
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+    </section>
+
+    <footer class="footer">
+      <div id="stats" class="stats"></div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

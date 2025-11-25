@@ -1,0 +1,243 @@
+:root {
+  --bg: #0f1115;
+  --panel: #151823;
+  --text: #e6e8ee;
+  --muted: #9aa1af;
+  --primary: #7c4dff;
+  --primary-hover: #6b3eff;
+  --accent: #1f2430;
+  --border: #252a36;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --focus: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1000px 600px at 10% 10%, #12151f, var(--bg));
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.header {
+  background: linear-gradient(180deg, var(--panel), var(--accent));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+.header h1 {
+  margin: 0 0 12px 0;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+#todo-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+#todo-input {
+  background: #0c0f16;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 10px;
+  outline: none;
+}
+
+#todo-input::placeholder {
+  color: var(--muted);
+}
+
+#todo-input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--primary);
+  border-color: transparent;
+}
+
+.btn.primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.filters {
+  display: inline-flex;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.filter-btn {
+  background: transparent;
+  color: var(--text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.bulk-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.todo-item.completed .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0c0f16;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox:checked {
+  border-color: var(--success);
+  background: #0e1a12;
+}
+
+.checkbox:checked::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 4px;
+  background: var(--success);
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: var(--text);
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  filter: brightness(1.1);
+}
+
+.icon-btn.danger {
+  color: #ffd6d6;
+  border-color: rgba(239,68,68,0.35);
+  background: rgba(239,68,68,0.1);
+}
+
+.footer {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.stats {
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .todo-item {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "check title"
+      "actions actions";
+  }
+  .checkbox { grid-area: check; }
+  .title { grid-area: title; }
+  .actions { grid-area: actions; justify-content: flex-end; }
+}
+
+.edit-input {
+  background: #0c0f16;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 8px;
+  border-radius: 8px;
+  outline: none;
+  width: 100%;
+}
+
+.edit-input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}

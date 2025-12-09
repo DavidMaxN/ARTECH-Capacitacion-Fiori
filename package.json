@@ -15,6 +15,6 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@ui5/cli": "^4.0.37"
+    "@ui5/cli": "^4.0.38"
   }
 }
